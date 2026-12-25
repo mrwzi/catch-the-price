@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+app/.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Your own data (products, price history, exchange rates)
+data/*
+!data/.gitkeep
+
+# Local website integration notes, kept outside the public app repository
+docs/WEBSITE_HANDOFF.md
+docs/*.png
+!docs/01-overview.png
+!docs/02-products.png
+!docs/03-multiple-suppliers.png
+!docs/04-settings.png
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

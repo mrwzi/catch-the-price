@@ -1,0 +1,4 @@
+# Optional page readers; install from the app only when needed for permitted pages.
+lxml>=5.0          # faster HTML parsing
+curl_cffi>=0.7     # alternative HTTP transport
+playwright>=1.45   # renders JavaScript pages in a browser

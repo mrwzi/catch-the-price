@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catch The Price</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%238198ff'/><text x='50' y='66' text-anchor='middle' fill='%230d1118' font-family='Arial' font-size='54' font-weight='bold'>C</text></svg>">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap app-shell">
+  <header class="app-header">
+    <div class="logo" aria-hidden="true">C.</div>
+    <div class="brand"><h1>Catch The Price</h1></div>
+    <div class="spacer"></div>
+    <span class="live off" id="live"><i></i><span>Connecting</span></span>
+    <label class="currency" title="Show prices in this currency"><span class="sr-only">Show in</span><select id="displayCurrency"><option value="original">Original</option></select></label>
+    <button class="btn" id="checkAll" type="button">Check all prices</button>
+  </header>
+  <div class="app-body">
+    <nav class="app-nav" aria-label="Main navigation">
+      <div class="nav-links">
+        <button type="button" class="nav-item active" data-view="overview">◫ <span>Overview</span></button>
+        <button type="button" class="nav-item" data-view="products">◇ <span>Products</span></button>
+        <button type="button" class="nav-item" data-view="activity">⌁ <span>Activity</span></button>
+        <button type="button" class="nav-item" data-view="settings">⚙ <span>Settings</span></button>
+      </div>
+      <div class="nav-bottom"><button class="nav-item" id="exitApp" type="button">⇥ <span>Exit app</span></button></div>
+    </nav>
+    <main class="app-main">
+      <section class="view active" id="view-overview">
+        <div class="page-head"><h2>Overview</h2><button class="btn primary" type="button" id="overviewAdd">＋ Add product</button></div>
+        <div class="stats">
+          <div class="panel stat"><span>Tracked products</span><b id="sCount">0</b></div>
+          <div class="panel stat"><span>Price drops</span><b id="sDown" class="good">0</b></div>
+          <div class="panel stat"><span>Price increases</span><b id="sUp" class="bad">0</b></div>
+          <div class="panel stat"><span>Best deals</span><b id="sDeals" class="good">0</b></div>
+        </div>
+        <button class="panel setup-prompt" id="setupPrompt" type="button" hidden><span><strong>Set up the page reader</strong><small>Install the optional reader for JavaScript product pages.</small></span><span>Open setup →</span></button>
+        <div class="section-head"><h3>Tracked products</h3><a class="btn" href="/api/export.csv" download>⇩ Export CSV</a></div>
+        <div class="toolbar"><input id="search" aria-label="Search products" placeholder="Search products…" autocomplete="off"><select id="sort" aria-label="Sort products"><option value="added">Newest first</option><option value="drop">Biggest drop</option><option value="deal">Best deals</option><option value="price">Lowest price</option><option value="name">Name A–Z</option></select></div>
+        <div class="panel product-table" id="overviewList"></div>
+        <div class="overview-footer"><span id="showingCount"></span><span id="nextCheck">Loading…</span></div>
+      </section>
+
+      <section class="view" id="view-products">
+        <div class="page-head"><h2>Products</h2></div>
+        <p class="view-intro">Track a product or service across multiple suppliers and competitors.</p>
+        <form class="panel add" id="addForm"><input id="productName" aria-label="Product or service name" placeholder="Enter a product or service name" autocomplete="off" maxlength="160" required><button class="btn primary" type="submit">＋ Add product</button></form>
+        <div class="grid" id="grid"></div>
+        <div class="panel empty" id="empty" hidden><b>No products yet</b>Add a product or service above, then add its price sources.</div>
+      </section>
+
+      <section class="view" id="view-activity"><div class="page-head"><h2>Activity</h2></div><p class="view-intro">Recent checks and page reader events.</p><div class="panel box"><div class="log" id="log"><div><span class="dot info"></span><span>Waiting for activity…</span></div></div></div></section>
+
+      <section class="view" id="view-settings"><div class="page-head"><h2>Settings</h2></div>
+        <p class="view-intro">Choose when checks run and how you want to be notified.</p>
+        <div class="settings-stack">
+          <div class="panel notice settings-card" id="extrasNotice" hidden><div><b>Page reader status</b><span id="extrasText"></span></div><button class="btn primary" id="extrasInstall" type="button">Install reader</button></div>
+          <div class="panel settings-card"><div class="settings-card-head"><h3>Automatic checks</h3><p>Prices update while Catch The Price is open.</p></div>
+            <label class="settings-row" for="checkTime"><span><strong>Daily check time</strong><small>Missed checks run when you reopen the app.</small></span><input type="time" id="checkTime" value="09:00"></label>
+            <div class="settings-row"><span><strong>Desktop alerts</strong><small>Show a notification when a price drops or meets your target.</small></span><button class="switch on" id="notify" type="button" aria-label="Desktop alerts" aria-pressed="true"></button></div>
+            <label class="settings-row" for="minDrop"><span><strong>Minimum drop for alerts</strong><small>Ignore smaller price changes.</small></span><span class="number-unit"><input type="number" id="minDrop" min="0" max="90" step="1" value="0"><span>%</span></span></label>
+          </div>
+          <div class="panel settings-card"><div class="settings-card-head"><h3>Exchange rates</h3><p>Used only to display prices in your selected currency.</p></div><div class="rate" id="rate"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="closed-screen" id="closedScreen" hidden>
+  <div class="panel">
+    <div class="logo" aria-hidden="true">C.</div>
+    <h1>Catch The Price is closed</h1>
+    <p>Automatic checks have stopped. You can close this browser tab.</p>
+  </div>
+</div>
+
+<div class="modal" id="targetModal"><div class="panel">
+  <h3>Target price</h3>
+  <p>You'll get an alert when the price is at or below this, in the product's own currency. Leave empty to remove it.</p>
+  <input id="targetInput" inputmode="decimal" placeholder="e.g. 49.99">
+  <div class="row end"><button class="btn" data-close>Cancel</button><button class="btn primary" id="targetSave">Save</button></div>
+</div></div>
+
+<div class="modal" id="pickModal"><div class="panel wide">
+  <h3>Which one is the price?</h3>
+  <p>All the prices found on the page. Click the one to track, and it will follow that exact price from now on.</p>
+  <div class="picklist" id="pickList"></div>
+  <div class="row end"><button class="btn" data-close>Close</button></div>
+</div></div>
+
+<div class="modal" id="historyModal"><div class="panel wide">
+  <h3 id="historyTitle">Price history</h3>
+  <div id="historyChart"></div>
+  <div class="history-table" id="historyTable"></div>
+  <div class="row end"><button class="btn" data-close>Close</button></div>
+</div></div>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
