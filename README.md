@@ -1,7 +1,5 @@
 # Catch The Price
 
-# Catch The Price
-
 **Track product prices across suppliers from your own computer.** Catch The Price keeps price history, compares offers, and can send desktop alerts when prices drop or reach your target. Your tracking data stays on your device.
 
 Retailers can restrict automated checks, so some listings may need a manual quote or an authorized feed.
