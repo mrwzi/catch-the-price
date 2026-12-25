@@ -13,7 +13,7 @@ Runs on your own computer: no account, no subscription, your data stays with you
 | --- | --- |
 | ![Five price sources under one product](docs/03-multiple-suppliers.png) | ![Reader and check settings](docs/04-settings.png) |
 
-Screenshots show local observations at capture time. Prices, availability, and retailer access can change. [Sample product links](docs/sample-products.md) are provided separately; your own products and history stay in `data/` and are excluded from Git.
+Screenshots show local observations at capture time. Prices, availability, and retailer access can change. Your own products and history stay in `data/` and are excluded from Git.
 
 ## Features
 
