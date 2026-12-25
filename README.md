@@ -3,6 +3,10 @@
 Track product prices from supported shops, see changes in a clean dashboard, and get an alert when a price drops. Retailers may restrict automated checks.
 Runs on your own computer: no account, no subscription, your data stays with you.
 
+![Catch The Price dashboard](docs/promo-feature.png)
+
+![Catch The Price source code](docs/promo-source-code.png)
+
 ## Screenshots
 
 | Overview | Products |
