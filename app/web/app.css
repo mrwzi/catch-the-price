@@ -32,6 +32,8 @@ a { color: inherit; }
 /* header */
 header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
 .logo { width: 40px; height: 40px; border-radius: 12px; background: var(--accent); display: grid; place-items: center; }
+.logo { background: transparent; border-radius: 0; overflow: hidden; }
+.logo img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(1.48); }
 .logo svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 h1 { font-size: 21px; margin: 0; letter-spacing: -.01em; }
 .currency { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
@@ -283,6 +285,7 @@ body { background: #080a0d; }
 .app-shell { max-width: 1120px; min-height: min(760px,100vh); margin: 24px auto; padding: 0; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: #101419; }
 .app-header { height: 66px; padding: 0 20px; margin: 0; border-bottom: 1px solid var(--line); flex-wrap: nowrap; }
 .app-header .logo { width: 33px; height: 33px; border-radius: 7px; font-size: 19px; color: #0d1320; }
+.app-header .logo { width: 38px; height: 38px; border-radius: 0; }
 .app-header h1 { font-size: 16px; }
 .app-header .live { font-size: 12px; }
 .app-header .currency select { min-width: 70px; }
